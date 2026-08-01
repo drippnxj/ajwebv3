@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&J Laborers LLC – Professional Services | Metro Atlanta, GA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g-dark:#064536; --g-mid:#0D6349; --g:#1A9470; --g-light:#4EC99A; --g-pale:#E0F5EE; --g-muted:#96DFC4;
+  --amber:#F5BF5A; --amber-dark:#7A3C00;
+  --text:#18211E; --text-sec:#4E5E58; --text-muted:#8A9E97;
+  --bg:#F4F5F1; --white:#FFFFFF; --surface:#ECEEE9;
+  --border:rgba(0,0,0,.09); --border-mid:rgba(0,0,0,.16);
+  --r-sm:6px; --r-md:9px; --r-lg:14px; --r-xl:18px; --r-2xl:24px;
+  --fd:'Playfair Display',serif; --fb:'DM Sans',sans-serif;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.06); --shadow-md:0 4px 20px rgba(0,0,0,.1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ─── TOP BAR ─── */
+.top-bar{background:var(--g-dark);padding:7px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top-bar-left{display:flex;gap:20px;font-size:12px;color:rgba(255,255,255,.7)}
+.top-bar-left a{color:rgba(255,255,255,.7);text-decoration:none;display:flex;align-items:center;gap:5px}
+.top-bar-left a:hover{color:#fff}
+.top-bar-left i{font-size:11px;color:var(--g-light)}
+.top-bar-right{font-size:12px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:6px}
+.top-bar-right i{color:var(--g-light);font-size:11px}
+@media(max-width:620px){.top-bar{display:none}}
+
+/* ─── NAV ─── */
+nav{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--border);padding:0 32px;height:66px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm)}
+.nav-logo{font-family:var(--fd);font-size:23px;font-weight:700;letter-spacing:-.5px;white-space:nowrap}
+.nav-logo span{color:var(--g)}
+.nav-links{display:flex;gap:22px}
+.nav-links a{text-decoration:none;font-size:13px;color:var(--text-sec);font-weight:400;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-phone{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--g-dark);text-decoration:none;white-space:nowrap}
+.nav-phone i{color:var(--g);font-size:13px}
+.nav-cta{background:var(--g);color:#fff;border:none;padding:10px 20px;border-radius:var(--r-md);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--fb);transition:background .15s;white-space:nowrap}
+.nav-cta:hover{background:var(--g-mid)}
+@media(max-width:720px){.nav-links{display:none}.nav-phone{display:none}nav{padding:0 18px}}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(140deg,var(--g-dark) 0%,var(--g) 65%,var(--g-mid) 100%);padding:64px 32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 15% 85%,rgba(255,255,255,.07) 0%,transparent 45%),radial-gradient(circle at 85% 15%,rgba(255,255,255,.05) 0%,transparent 45%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr}.hero-form-panel{display:none}}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.95);font-size:12px;padding:5px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:.3px}
+.hero h1{font-family:var(--fd);font-size:clamp(34px,5vw,54px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--g-muted)}
+.hero-sub{color:rgba(255,255,255,.82);font-size:16px;max-width:460px;line-height:1.7;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.btn-white{background:#fff;color:var(--g-mid);border:none;padding:13px 26px;border-radius:var(--r-md);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:opacity .15s}
+.btn-white:hover{opacity:.9}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:13px 26px;border-radius:var(--r-md);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.75)}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap}
+.hero-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 13px;font-size:12px;color:rgba(255,255,255,.85)}
+.hero-pill i{font-size:11px;color:var(--g-muted)}
+
+/* Hero inline form */
+.hero-form-panel{background:rgba(255,255,255,.97);border-radius:var(--r-2xl);padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.hf-title{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--g-dark);margin-bottom:4px}
+.hf-sub{font-size:12px;color:var(--text-muted);margin-bottom:20px}
+.hf-group{margin-bottom:13px}
+.hf-label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text-sec);margin-bottom:5px}
+.hf-input{width:100%;border:1px solid var(--border-mid);border-radius:var(--r-md);padding:10px 13px;font-size:13px;font-family:var(--fb);color:var(--text);background:var(--bg);outline:none;transition:border-color .15s}
+.hf-input:focus{border-color:var(--g)}
+textarea.hf-input{min-height:70px;resize:vertical}
+.hf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.hf-submit{width:100%;background:var(--g);color:#fff;border:none;padding:13px;border-radius:var(--r-md);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--fb);display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;margin-top:4px}
+.hf-submit:hover{background:var(--g-mid)}
+.hf-note{text-align:center;font-size:11px;color:var(--text-muted);margin-top:10px}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{background:var(--white);border-bottom:1px solid var(--border);padding:13px 32px;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--text-sec)}
+.trust-item{display:flex;align-items:center;gap:6px}
+.trust-item i{color:var(--g);font-size:14px}
+
+/* ─── SECTIONS ─── */
+.sec{padding:72px 32px}
+.sec-inner{max-width:1100px;margin:0 auto}
+.sec-alt{background:var(--surface)}
+.sec-white{background:var(--white)}
+.sec-dark{background:var(--g-dark)}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+.sec-label-light{color:var(--g-light)}
+.sec-title{font-family:var(--fd);font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.2;margin-bottom:12px}
+.sec-title-light{color:#fff}
+.sec-sub{font-size:15px;color:var(--text-sec);max-width:540px;line-height:1.7}
+.sec-sub-light{color:rgba(255,255,255,.65)}
+
+/* ─── PROCESS ─── */
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+@media(max-width:640px){.process-grid{grid-template-columns:1fr}}
+.process-card{position:relative;background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px 24px}
+.process-num{font-family:var(--fd);font-size:52px;font-weight:700;color:var(--g-pale);line-height:1;margin-bottom:8px}
+.process-card h3{font-size:16px;font-weight:500;margin-bottom:8px;color:var(--g-dark)}
+.process-card p{font-size:13px;color:var(--text-sec);line-height:1.6}
+.process-icon{width:42px;height:42px;border-radius:var(--r-md);background:var(--g-pale);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.process-icon i{color:var(--g-mid);font-size:18px}
+
+/* ─── SERVICES ─── */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-top:40px}
+.svc-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 18px;transition:border-color .2s,transform .2s,box-shadow .2s;cursor:default}
+.svc-card:hover{border-color:var(--g);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.svc-icon{width:44px;height:44px;border-radius:var(--r-md);background:var(--g-pale);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.svc-icon i{color:var(--g-mid);font-size:19px}
+.svc-card h3{font-size:14px;font-weight:500;margin-bottom:5px;color:var(--g-dark)}
+.svc-card p{font-size:12px;color:var(--text-sec);line-height:1.55}
+.svc-tag{display:inline-block;font-size:10px;padding:3px 10px;border-radius:12px;margin-top:10px;font-weight:500;letter-spacing:.2px}
+.tag-int{background:#E0F5EE;color:#064536}
+.tag-ext{background:#E8F5F0;color:#0D4D3A}
+.tag-both{background:#EAF9F3;color:#0A5540}
+.tag-ref{background:#FFF8E6;color:#6B4200}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:36px}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+.about-body p{font-size:15px;line-height:1.75;color:var(--text-sec);margin-bottom:14px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{display:flex;align-items:center;gap:6px;border:1px solid var(--border-mid);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--text-sec)}
+.pill i{font-size:12px;color:var(--g)}
+.team-row{display:flex;gap:14px;margin-top:28px}
+.team-card{flex:1;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;text-align:center;box-shadow:var(--shadow-sm)}
+.avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:18px;font-weight:600;margin:0 auto 10px}
+.av-a{background:var(--g-pale);color:var(--g-dark)}
+.av-j{background:#FAF0DA;color:#412402}
+.team-name{font-size:15px;font-weight:500}
+.team-role{font-size:12px;color:var(--text-muted);margin-top:2px}
+.team-phone{margin-top:8px}
+.team-phone a{font-size:13px;color:var(--g);text-decoration:none;font-weight:500}
+.photo-ph{background:linear-gradient(135deg,var(--g-pale),var(--g-muted));border-radius:var(--r-xl);border:1px solid var(--border);min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--g-mid)}
+.photo-ph i{font-size:52px}
+.photo-ph span{font-size:13px;opacity:.8}
+
+/* ─── GALLERY ─── */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+@media(max-width:540px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+.gal-item{aspect-ratio:4/3;background:var(--white);border:1.5px dashed var(--border-mid);border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:border-color .15s}
+.gal-item:hover{border-color:var(--g)}
+.gal-item i{font-size:26px;color:var(--text-muted)}
+.gal-item span{font-size:11px;color:var(--text-muted)}
+.gal-photo{aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface)}
+.gal-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal-photo:hover img{transform:scale(1.05)}
+.gal-note{text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)}
+
+/* ─── TESTI ─── */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:40px}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.stars{color:#D4930A;font-size:14px;letter-spacing:1px;margin-bottom:12px}
+.testi-quote{font-size:14px;line-height:1.7;color:var(--text-sec);font-style:italic;flex-grow:1;margin-bottom:16px}
+.testi-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:14px}
+.tname{font-size:13px;font-weight:500}
+.tloc{font-size:11px;color:var(--text-muted);margin-top:1px}
+.verified{display:inline-flex;align-items:center;gap:4px;background:#ECFDF5;color:#065F46;font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px}
+
+/* ─── REVIEWS BANNER ─── */
+.rev-banner{background:var(--g-dark);padding:24px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.rev-score-block{display:flex;align-items:center;gap:16px}
+.rev-num{font-family:var(--fd);font-size:48px;font-weight:700;color:#fff;line-height:1}
+.rev-stars{font-size:20px;color:var(--amber);letter-spacing:2px}
+.rev-lbl{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+.rev-platforms{display:flex;gap:10px;flex-wrap:wrap}
+.rev-badge{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--r-md);padding:9px 16px;font-size:13px;color:#fff;text-decoration:none;transition:background .15s}
+.rev-badge:hover{background:rgba(255,255,255,.18)}
+.rev-badge i{font-size:14px}
+
+/* ─── CTA STRIP ─── */
+.cta-strip{background:var(--g);padding:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.cta-strip-text h3{font-family:var(--fd);font-size:22px;color:#fff;margin-bottom:4px}
+.cta-strip-text p{font-size:14px;color:rgba(255,255,255,.8)}
+.cta-strip-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-white-sm{background:#fff;color:var(--g-mid);border:none;padding:11px 22px;border-radius:var(--r-md);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s}
+.btn-white-sm:hover{opacity:.9}
+.btn-outline-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:11px 22px;border-radius:var(--r-md);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--fb);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s}
+.btn-outline-white:hover{border-color:#fff}
+
+/* ─── AREAS ─── */
+.areas-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.area-chip{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:8px 18px;font-size:13px;color:var(--text-sec);display:flex;align-items:center;gap:6px;transition:border-color .15s,color .15s}
+.area-chip:hover{border-color:var(--g);color:var(--g-dark)}
+.area-chip i{font-size:11px;color:var(--g)}
+
+/* ─── FAQ ─── */
+.faq-list{max-width:720px;margin-top:40px}
+.faq-item{border-bottom:1px solid var(--border);padding:0}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:18px 0;font-size:15px;font-weight:500;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--fb)}
+.faq-q i{font-size:12px;color:var(--g);transition:transform .25s;flex-shrink:0}
+.faq-q.open i{transform:rotate(180deg)}
+.faq-a{font-size:14px;color:var(--text-sec);line-height:1.7;padding-bottom:18px;display:none}
+.faq-a.open{display:block}
+
+/* ─── CONTACT ─── */
+.contact-outer{background:#08120F;padding:72px 32px}
+.contact-inner{max-width:920px;margin:0 auto}
+.csec-label{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--g-light);margin-bottom:8px}
+.csec-title{font-family:var(--fd);font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.2;margin-bottom:10px;color:#fff}
+.csec-sub{font-size:15px;color:rgba(255,255,255,.55);max-width:480px;line-height:1.65;margin-bottom:36px}
+.contact-card{display:grid;grid-template-columns:5fr 7fr;background:#111E19;border:1px solid rgba(255,255,255,.07);border-radius:22px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.5)}
+@media(max-width:700px){.contact-card{grid-template-columns:1fr}}
+.contact-left{padding:36px 28px;background:linear-gradient(160deg,#0E1F1A,#08120F);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:28px}
+.contact-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g-light);margin-bottom:6px}
+.contact-left h3{font-family:var(--fd);font-size:26px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
+.contact-left p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.65}
+.c-link{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-lg);padding:14px 16px;text-decoration:none;transition:background .15s}
+.c-link:hover{background:rgba(255,255,255,.09)}
+.c-link-icon{width:36px;height:36px;border-radius:var(--r-md);background:var(--g-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-link-icon i{color:var(--g-mid);font-size:14px}
+.c-link-lbl{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px}
+.c-link-val{font-size:14px;font-weight:500;color:#fff;margin-top:2px}
+.contact-right{padding:36px 32px}
+.f-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:480px){.f-row2{grid-template-columns:1fr}}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.5);margin-bottom:6px}
+.fl-opt{color:rgba(255,255,255,.28);font-weight:400}
+.fi{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:11px 14px;font-size:13px;font-family:var(--fb);color:#fff;outline:none;transition:border-color .15s}
+.fi:focus{border-color:var(--g)}
+.fi::placeholder{color:rgba(255,255,255,.2)}
+select.fi option{background:#1a2e27;color:#fff}
+textarea.fi{resize:vertical;min-height:84px}
+.f-date-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:480px){.f-date-row{grid-template-columns:1fr}}
+.asap-row{display:flex;align-items:center;gap:6px;margin-top:8px;cursor:pointer;font-size:12px;color:var(--g-light);font-weight:600}
+.asap-row input{accent-color:var(--g);width:14px;height:14px}
+.f-file{width:100%;font-size:12px;color:rgba(255,255,255,.45);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:10px 12px;cursor:pointer}
+.f-file::file-selector-button{background:var(--g);color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;margin-right:10px}
+.f-submit{width:100%;background:var(--g);color:#fff;border:none;padding:14px;border-radius:var(--r-md);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--fb);display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;margin-top:6px}
+.f-submit:hover{background:var(--g-mid)}
+
+/* ─── FOOTER ─── */
+footer{background:#050E0B;color:rgba(255,255,255,.5);padding:52px 32px 24px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:460px){.footer-grid{grid-template-columns:1fr;gap:20px}}
+.footer-logo{font-family:var(--fd);font-size:24px;color:#fff;margin-bottom:10px}
+.footer-logo span{color:var(--g-light)}
+.footer-desc{font-size:13px;line-height:1.7;max-width:230px}
+.fc h4{font-size:11px;font-weight:500;color:#fff;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.fc ul{list-style:none}
+.fc li{font-size:13px;margin-bottom:8px;color:rgba(255,255,255,.5)}
+.fc a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .15s}
+.fc a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:wrap;gap:8px;color:rgba(255,255,255,.28)}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <a href="tel:4709989797"><i class="fas fa-phone-alt"></i> Acha: 470-998-9797</a>
+    <a href="tel:9432842110"><i class="fas fa-phone-alt"></i> Jarvis: 943-284-2110</a>
+    <a href="mailto:an8labor@gmail.com"><i class="fas fa-envelope"></i> an8labor@gmail.com</a>
+  </div>
+  <div class="top-bar-right"><i class="fas fa-clock"></i> Open Mon–Sat &nbsp;|&nbsp; Free Estimates Always</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A<span>&</span>J Laborers</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+    <a href="#areas">Areas</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:4709989797" class="nav-phone"><i class="fas fa-phone-alt"></i> 470-998-9797</a>
+    <button class="nav-cta" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Free Quote</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Proudly Serving Metro Atlanta</div>
+      <h1>Your Home,<br><em>Handled Right.</em></h1>
+      <p class="hero-sub">Interior, exterior, and property services from a local Metro Atlanta team that shows up, communicates, and gets it done — every time.</p>
+      <div class="hero-btns">
+        <a class="btn-white" href="#quote"><i class="fas fa-file-alt"></i> Get a Free Quote</a>
+        <a class="btn-ghost" href="#services"><i class="fas fa-th-large"></i> Our Services</a>
+      </div>
+      <div class="hero-pills">
+        <div class="hero-pill"><i class="fas fa-shield-alt"></i> Licensed & Insured</div>
+        <div class="hero-pill"><i class="fas fa-tag"></i> Competitive Pricing</div>
+        <div class="hero-pill"><i class="fas fa-star"></i> 5★ Rated</div>
+        <div class="hero-pill"><i class="fas fa-clock"></i> Mon–Sat</div>
+      </div>
+    </div>
+    <!-- Inline quote form (desktop only) -->
+    <div class="hero-form-panel">
+      <div class="hf-title">Request a Free Estimate</div>
+      <div class="hf-sub">We respond same day — fill out what you can.</div>
+      <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="access_key" value="3796144c-7cf7-40a0-904d-53cff3174c55">
+        <input type="hidden" name="to_email" value="an8labor@gmail.com">
+        <input type="hidden" name="subject" value="New Quote Request – A&J Laborers LLC">
+        <div class="hf-row">
+          <div><label class="hf-label">Name *</label><input type="text" name="name" required class="hf-input" placeholder="Your name"></div>
+          <div><label class="hf-label">Phone *</label><input type="tel" name="phone" required class="hf-input" placeholder="(404) 000-0000"></div>
+        </div>
+        <div class="hf-group">
+          <label class="hf-label">Service Needed</label>
+          <select name="service_type" class="hf-input">
+            <option value="">Select a service...</option>
+            <option>Painting – Interior</option>
+            <option>Painting – Exterior</option>
+            <option>Flooring Installation</option>
+            <option>Trim & Molding</option>
+            <option>Deck / Patio</option>
+            <option>Fences</option>
+            <option>Landscaping</option>
+            <option>Pressure Washing</option>
+            <option>Junk Removal</option>
+            <option>Gutter Cleaning</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="hf-group">
+          <label class="hf-label">Project Details</label>
+          <textarea name="job_description" class="hf-input" placeholder="Quick description of the work needed..."></textarea>
+        </div>
+        <button type="submit" class="hf-submit"><i class="fas fa-paper-plane"></i> Send My Request</button>
+        <div class="hf-note"><i class="fas fa-lock" style="margin-right:4px;color:var(--g)"></i>100% free — no obligation</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><i class="fas fa-shield-alt"></i> Licensed & Insured LLC</div>
+  <div class="trust-item"><i class="fas fa-tag"></i> Competitive Pricing</div>
+  <div class="trust-item"><i class="fas fa-file-alt"></i> Free Estimates</div>
+  <div class="trust-item"><i class="fas fa-map-marker-alt"></i> Metro Atlanta Based</div>
+  <div class="trust-item"><i class="fas fa-calendar-check"></i> Mon–Sat Availability</div>
+  <div class="trust-item"><i class="fas fa-star"></i> 5★ Rated by Clients</div>
+</div>
+
+<!-- HOW WE WORK -->
+<section class="sec sec-white">
+  <div class="sec-inner">
+    <div class="sec-label">Our Process</div>
+    <div class="sec-title">Three Simple Steps<br>to a Better Home</div>
+    <p class="sec-sub">No stress, no surprises. Just professional work from a team you can count on.</p>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-num">01</div>
+        <div class="process-icon"><i class="fas fa-comments"></i></div>
+        <h3>Get a Free Consultation</h3>
+        <p>Call, text, or fill out our form. We'll reach out same day to discuss your project and provide a transparent, no-obligation estimate.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">02</div>
+        <div class="process-icon"><i class="fas fa-hard-hat"></i></div>
+        <h3>We Get to Work</h3>
+        <p>Our crew shows up on time, preps your space with care, and executes the job cleanly — treating your home like it's our own.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">03</div>
+        <div class="process-icon"><i class="fas fa-check-circle"></i></div>
+        <h3>Final Walkthrough</h3>
+        <p>We review the finished project with you before we leave. We don't consider the job done until you're completely satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec-alt" id="services">
+  <div class="sec-inner">
+    <div class="sec-label">What We Do</div>
+    <div class="sec-title">Services Built for<br>Real Life Needs</div>
+    <p class="sec-sub">From flooring to fences, painting to pressure washing — we handle it all with skill and care.</p>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-paint-roller"></i></div>
+        <h3>Painting</h3>
+        <p>Interior and exterior painting — walls, ceilings, trim, and decks done right.</p>
+        <span class="svc-tag tag-both">Interior / Exterior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-th-large"></i></div>
+        <h3>Flooring Installation</h3>
+        <p>Hardwood, LVP, tile, laminate — installed cleanly and precisely.</p>
+        <span class="svc-tag tag-int">Interior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-door-closed"></i></div>
+        <h3>Doors & Hardware</h3>
+        <p>Interior and exterior door installation and hardware fitting.</p>
+        <span class="svc-tag tag-int">Interior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-ruler-combined"></i></div>
+        <h3>Trim & Arch. Molding</h3>
+        <p>Baseboards, shoe molding, crown, and architectural trim work.</p>
+        <span class="svc-tag tag-int">Interior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-couch"></i></div>
+        <h3>Interior Design</h3>
+        <p>Layout planning and interior styling guidance for your space.</p>
+        <span class="svc-tag tag-int">Interior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-hammer"></i></div>
+        <h3>Deck / Patio</h3>
+        <p>Build, repair, stain, or expand your outdoor living space.</p>
+        <span class="svc-tag tag-ext">Exterior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-tree"></i></div>
+        <h3>Landscaping</h3>
+        <p>Yard maintenance, cleanup, mulch, and seasonal outdoor care.</p>
+        <span class="svc-tag tag-ext">Exterior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-border-none"></i></div>
+        <h3>Fences</h3>
+        <p>Wood, vinyl, aluminum, and chain-link fencing installation.</p>
+        <span class="svc-tag tag-ext">Exterior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-tint"></i></div>
+        <h3>Gutter Cleaning</h3>
+        <p>Full gutter clearing and flushing to protect your home.</p>
+        <span class="svc-tag tag-ext">Exterior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-shower"></i></div>
+        <h3>Pressure Washing</h3>
+        <p>Driveways, siding, decks, fences, and walkways blasted clean.</p>
+        <span class="svc-tag tag-ext">Exterior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-truck"></i></div>
+        <h3>Junk Removal</h3>
+        <p>Fast haul-away of furniture, appliances, debris, and clutter.</p>
+        <span class="svc-tag tag-ext">Exterior</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fas fa-handshake"></i></div>
+        <h3>Roofing & Mold Referrals</h3>
+        <p>Trusted licensed partners for roofing, water damage, and mold.</p>
+        <span class="svc-tag tag-ref">Via Partner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec-white" id="about">
+  <div class="sec-inner">
+    <div class="sec-label">Who We Are</div>
+    <div class="sec-title">Local. Trusted.<br>Here to Help.</div>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>A&J Laborers LLC is a Metro Atlanta-based professional services company built on a simple belief: every client deserves honest pricing, quality craftsmanship, and a team they can trust.</p>
+        <p>Whether it's a flooring installation, a fresh coat of paint, junk removal, or a weekend deck project — we show up, we communicate, and we get it done right. No surprises, no shortcuts.</p>
+        <p>Founded and operated by Acha and Jarvis, we're a local team that takes genuine pride in our community and our work.</p>
+        <div class="pills">
+          <div class="pill"><i class="fas fa-map-marker-alt"></i> Metro Atlanta, GA</div>
+          <div class="pill"><i class="fas fa-file-alt"></i> Free Quotes</div>
+          <div class="pill"><i class="fas fa-shield-alt"></i> Insured</div>
+          <div class="pill"><i class="fas fa-trophy"></i> Competitive Rates</div>
+          <div class="pill"><i class="fas fa-clock"></i> Prompt & Reliable</div>
+        </div>
+        <div class="team-row">
+          <div class="team-card">
+            <div class="avatar av-a">AC</div>
+            <div class="team-name">Acha</div>
+            <div class="team-role">Co-Owner & Lead</div>
+            <div class="team-phone"><a href="tel:4709989797">470·998·9797</a></div>
+          </div>
+          <div class="team-card">
+            <div class="avatar av-j">JV</div>
+            <div class="team-name">Jarvis</div>
+            <div class="team-role">Co-Owner & Lead</div>
+            <div class="team-phone"><a href="tel:9432842110">943·284·2110</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="photo-ph">
+        <i class="fas fa-users"></i>
+        <span>Add your team photo here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec sec-alt" id="gallery">
+  <div class="sec-inner">
+    <div class="sec-label">Our Work</div>
+    <div class="sec-title">See It for Yourself</div>
+    <p class="sec-sub">Real projects completed for clients across Metro Atlanta.</p>
+    <div class="gallery-grid">
+      <div class="gal-photo"><img src="IMG_20260730_194532_3.jpeg" alt="New wood deck build"></div>
+      <div class="gal-photo"><img src="IMG_20260730_194532_1.jpeg" alt="Painted deck and railings"></div>
+      <div class="gal-photo"><img src="IMG_20260730_194533_0.jpeg" alt="Exterior painting on scaffolding"></div>
+      <div class="gal-photo"><img src="IMG_20260730_194531_2.jpeg" alt="Interior dining room"></div>
+      <div class="gal-photo"><img src="IMG_20260730_194532_4.jpeg" alt="Accent wall painting"></div>
+      <div class="gal-photo"><img src="IMG_20260730_194532_5.jpeg" alt="Hallway finish work"></div>
+    </div>
+    <p class="gal-note"><i class="fas fa-info-circle" style="margin-right:4px;vertical-align:-1px"></i>Send us your project photos and we'll drop them right in</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec sec-white" id="reviews">
+  <div class="sec-inner">
+    <div class="sec-label">Client Feedback</div>
+    <div class="sec-title">Real Words from<br>Real Neighbors</div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"A&J did an incredible job painting our living room and fixing our deck boards. Fast, clean, and very fair pricing. Will absolutely call again."</p>
+        </div>
+        <div class="testi-bottom">
+          <div><div class="tname">Marcus J.</div><div class="tloc">Decatur, GA</div></div>
+          <span class="verified"><i class="fas fa-check-circle"></i> Verified</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"They pressure washed our entire driveway and patio — looks brand new. Also did our fence repair the same day. Super responsive team."</p>
+        </div>
+        <div class="testi-bottom">
+          <div><div class="tname">Sarah T.</div><div class="tloc">Marietta, GA</div></div>
+          <span class="verified"><i class="fas fa-check-circle"></i> Verified</span>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="testi-quote">"Called them for junk removal and they knocked it out fast. Came back the next week to install our new LVP flooring. Great crew all around."</p>
+        </div>
+        <div class="testi-bottom">
+          <div><div class="tname">David R.</div><div class="tloc">Smyrna, GA</div></div>
+          <span class="verified"><i class="fas fa-check-circle"></i> Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS BANNER -->
+<div class="rev-banner">
+  <div class="rev-score-block">
+    <div class="rev-num">5.0</div>
+    <div>
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-lbl">Across client reviews</div>
+    </div>
+  </div>
+  <div class="rev-platforms">
+    <a class="rev-badge" href="#"><i class="fab fa-google"></i> Google Reviews</a>
+    <a class="rev-badge" href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+    <a class="rev-badge" href="#"><i class="fas fa-star"></i> Yelp</a>
+    <a class="rev-badge" href="#"><i class="fas fa-home"></i> Nextdoor</a>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="cta-strip-text">
+    <h3>Ready to Get Started?</h3>
+    <p>Call or text us directly — we respond fast and estimates are always free.</p>
+  </div>
+  <div class="cta-strip-btns">
+    <a class="btn-white-sm" href="tel:4709989797"><i class="fas fa-phone-alt"></i> Call Acha</a>
+    <a class="btn-white-sm" href="tel:9432842110"><i class="fas fa-phone-alt"></i> Call Jarvis</a>
+    <a class="btn-outline-white" href="#quote"><i class="fas fa-file-alt"></i> Request Quote</a>
+  </div>
+</div>
+
+<!-- SERVICE AREAS -->
+<section class="sec sec-alt" id="areas">
+  <div class="sec-inner">
+    <div class="sec-label">Where We Work</div>
+    <div class="sec-title">Serving Metro Atlanta<br>& Surrounding Areas</div>
+    <p class="sec-sub">We travel throughout the Metro Atlanta area. Don't see your city? Give us a call — we'll let you know if we can help.</p>
+    <div class="areas-grid">
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Atlanta</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Decatur</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Marietta</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Smyrna</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Sandy Springs</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Dunwoody</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Roswell</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Alpharetta</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Johns Creek</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Buckhead</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> East Point</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> College Park</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Brookhaven</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Stone Mountain</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Morrow</div>
+      <div class="area-chip"><i class="fas fa-map-marker-alt"></i> Norcross</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-white" id="faq">
+  <div class="sec-inner">
+    <div class="sec-label">Got Questions?</div>
+    <div class="sec-title">Frequently Asked<br>Questions</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are your estimates really free? <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">Yes — 100% free, always. We'll come out, assess the job, and give you a clear quote with no obligation. You only pay when you decide to hire us.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How quickly can you start a job? <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">It depends on the project, but we move fast. For smaller jobs like junk removal or pressure washing, we can often get out within a day or two. Larger projects like flooring or decks we'll schedule at your convenience.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you offer any bundled discounts? <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">Yes! If you have multiple services needed — for example painting + flooring, or pressure washing + junk removal — let us know and we'll work up a bundled quote that saves you money on the overall job.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are you licensed and insured? <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">Yes. A&J Laborers LLC is a registered LLC and we carry insurance. We want you to feel completely comfortable having us in your home or on your property.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What areas do you serve? <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">We serve Metro Atlanta and the surrounding areas including Decatur, Marietta, Smyrna, Sandy Springs, Roswell, Alpharetta, Johns Creek, Buckhead, East Point, and more. If you're not sure whether we cover your area, just give us a call.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you handle roofing and mold remediation? <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">We don't do roofing or mold remediation directly, but we have trusted licensed partners we refer clients to. We'll make the connection and make sure you're in good hands.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What's the payment process? <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-a">We typically collect a materials deposit at the start of the job, with the balance due upon completion. Payment terms are always spelled out clearly in your quote so there are no surprises.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + FULL FORM -->
+<section class="contact-outer" id="quote">
+  <div class="contact-inner">
+    <div class="csec-label">Get In Touch</div>
+    <div class="csec-title">Request Your<br>Free Quote</div>
+    <p class="csec-sub">Fill out what you can, or call us directly. We respond same day.</p>
+    <div class="contact-card">
+      <div class="contact-left">
+        <div>
+          <div class="contact-lbl">Fast Response</div>
+          <h3>Let's Talk<br>About Your Job</h3>
+          <p>Give us a call, send a text, or fill out the form and we'll get back to you quickly with a free estimate.</p>
+        </div>
+        <div>
+          <a href="tel:4709989797" class="c-link">
+            <div class="c-link-icon"><i class="fas fa-phone-alt"></i></div>
+            <div><div class="c-link-lbl">Call / Text — Acha</div><div class="c-link-val">470·998·9797</div></div>
+          </a>
+          <a href="tel:9432842110" class="c-link" style="margin-top:10px">
+            <div class="c-link-icon"><i class="fas fa-phone-alt"></i></div>
+            <div><div class="c-link-lbl">Call / Text — Jarvis</div><div class="c-link-val">943·284·2110</div></div>
+          </a>
+          <a href="mailto:an8labor@gmail.com" class="c-link" style="margin-top:10px">
+            <div class="c-link-icon"><i class="fas fa-envelope"></i></div>
+            <div><div class="c-link-lbl">Email</div><div class="c-link-val">an8labor@gmail.com</div></div>
+          </a>
+        </div>
+      </div>
+      <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="contact-right">
+        <input type="hidden" name="access_key" value="3796144c-7cf7-40a0-904d-53cff3174c55">
+        <input type="hidden" name="to_email" value="an8labor@gmail.com">
+        <input type="hidden" name="subject" value="New Quote Request – A&J Laborers LLC">
+        <div class="f-row2">
+          <div><label class="fl">Name <span style="color:rgba(255,255,255,.35)">*</span></label><input type="text" name="name" required class="fi" placeholder="First & Last"></div>
+          <div><label class="fl">Phone <span style="color:rgba(255,255,255,.35)">*</span></label><input type="tel" name="phone" required class="fi" placeholder="(404) 555-0100"></div>
+        </div>
+        <div class="fg"><label class="fl">Email <span class="fl-opt">(Optional)</span></label><input type="email" name="email" class="fi" placeholder="you@email.com"></div>
+        <div class="fg">
+          <label class="fl">Service Needed <span class="fl-opt">(Optional)</span></label>
+          <select name="service_type" class="fi">
+            <option value="">Select a service...</option>
+            <optgroup label="Interior">
+              <option>Painting – Interior</option>
+              <option>Flooring Installation</option>
+              <option>Doors &amp; Hardware</option>
+              <option>Trim &amp; Molding</option>
+              <option>Interior Design</option>
+            </optgroup>
+            <optgroup label="Exterior">
+              <option>Painting – Exterior</option>
+              <option>Deck / Patio</option>
+              <option>Landscaping</option>
+              <option>Fences</option>
+              <option>Gutter Cleaning</option>
+              <option>Pressure Washing</option>
+              <option>Junk Removal</option>
+              <option>Roofing (via partner)</option>
+              <option>Water / Mold Damage (via partner)</option>
+            </optgroup>
+            <option>Other / Not sure</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Project Details <span class="fl-opt">(Optional)</span></label><textarea name="job_description" class="fi" placeholder="Describe the work needed, your location, timing preferences..."></textarea></div>
+        <div class="fg"><label class="fl">Job Location / City <span class="fl-opt">(Optional)</span></label><input type="text" name="location" class="fi" placeholder="e.g., Decatur, GA"></div>
+        <div class="f-date-row">
+          <div>
+            <label class="fl">Preferred Start <span class="fl-opt">(Optional)</span></label>
+            <input type="date" name="start_date" class="fi">
+            <label class="asap-row"><input type="checkbox" name="start_asap" value="ASAP"> Start ASAP</label>
+          </div>
+          <div>
+            <label class="fl">Complete By <span class="fl-opt">(Optional)</span></label>
+            <input type="date" name="completion_date" class="fi">
+          </div>
+        </div>
+        <div class="fg"><label class="fl">Upload Job Photos <span class="fl-opt">(Optional)</span></label><input type="file" name="attachment" multiple accept="image/*" class="f-file"></div>
+        <button type="submit" class="f-submit"><i class="fas fa-paper-plane"></i> Submit Quote Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">A<span>&</span>J Laborers <span style="font-family:var(--fb);font-size:15px;font-weight:300;color:rgba(255,255,255,.35)">LLC</span></div>
+        <p class="footer-desc">Professional interior, exterior, and property services for Metro Atlanta homes and businesses. Honest pricing. Quality work. Local team.</p>
+      </div>
+      <div class="fc">
+        <h4>Services</h4>
+        <ul>
+          <li>Painting</li>
+          <li>Flooring</li>
+          <li>Trim &amp; Molding</li>
+          <li>Deck / Patio</li>
+          <li>Pressure Washing</li>
+          <li>Junk Removal</li>
+          <li>Fences &amp; Landscaping</li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Areas</h4>
+        <ul>
+          <li>Atlanta</li>
+          <li>Decatur</li>
+          <li>Marietta</li>
+          <li>Smyrna</li>
+          <li>Sandy Springs</li>
+          <li>Roswell</li>
+          <li><a href="#areas">View all areas →</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:4709989797">Acha: 470·998·9797</a></li>
+          <li><a href="tel:9432842110">Jarvis: 943·284·2110</a></li>
+          <li><a href="mailto:an8labor@gmail.com">an8labor@gmail.com</a></li>
+          <li>Metro Atlanta, GA</li>
+          <li>Mon–Sat by Appointment</li>
+          <li>Free Quotes Always</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 A&amp;J Laborers LLC. All rights reserved.</span>
+      <span>Metro Atlanta · Interior · Exterior · Property Care</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+  if (!isOpen) { answer.classList.add('open'); btn.classList.add('open'); }
+}
+</script>
+</body>
+</html>
